@@ -1,6 +1,9 @@
 name: Build & Publish TEST pypi
 
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [ "master" ]
 permissions: {}
 
 jobs:
@@ -10,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-       os: [ubuntu-24.04, ubuntu-24.04-arm, windows-latest, windows-11-arm, macos-15-intel, macos-15]
+       os: [ubuntu-24.04, ubuntu-24.04-arm, ubuntu-24.04-riscv, windows-latest, windows-11-arm]
        pyver: [cp311, cp312, cp313, cp314, cp314t, cp315, cp315t]
 
     steps:
@@ -74,6 +77,7 @@ jobs:
         path: ./dist/*
 
   pypi_publish:
+    if: github.event_name == 'workflow_dispatch'
     needs: [source, binary, pyodide]
     environment: pypi
     permissions:
