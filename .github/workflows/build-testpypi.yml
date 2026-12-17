@@ -1,6 +1,9 @@
 name: Build & Publish TEST pypi
 
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [ "master" ]
 permissions: {}
 
 jobs:
@@ -74,6 +77,7 @@ jobs:
         path: ./dist/*
 
   pypi_publish:
+    if: github.event_name == 'workflow_dispatch'
     needs: [source, binary, pyodide]
     environment: pypi
     permissions:
